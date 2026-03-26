@@ -1,0 +1,332 @@
+/* Theme tokens (light, modern) */
+:root {
+  --bg: #f9fafb;
+  --surface: #ffffff;
+  --text: #111827;
+  --muted: rgba(17, 24, 39, 0.65);
+
+  --primary: #3b82f6;
+  --secondary: #10b981;
+  --success: #f59e0b;
+  --error: #ef4444;
+
+  --ring: rgba(59, 130, 246, 0.35);
+  --border: rgba(17, 24, 39, 0.12);
+  --shadow: 0 10px 30px rgba(17, 24, 39, 0.08);
+
+  --radius: 16px;
+  --radius-sm: 12px;
+
+  --board-size: min(78vw, 380px);
+  --square-gap: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Helvetica,
+    Arial,
+    "Apple Color Emoji",
+    "Segoe UI Emoji";
+  background: radial-gradient(circle at 20% 10%, rgba(59, 130, 246, 0.10), transparent 40%),
+    radial-gradient(circle at 85% 35%, rgba(16, 185, 129, 0.10), transparent 45%),
+    var(--bg);
+  color: var(--text);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.ttt-page {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 28px 16px;
+}
+
+.ttt-shell {
+  width: min(720px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.ttt-header {
+  text-align: center;
+}
+
+.ttt-title {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 36px);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.ttt-status {
+  margin: 10px 0 0 0;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(10px);
+  color: var(--muted);
+  box-shadow: 0 8px 25px rgba(17, 24, 39, 0.06);
+}
+
+.ttt-status--win {
+  border-color: rgba(245, 158, 11, 0.45);
+  color: rgba(17, 24, 39, 0.9);
+}
+
+.ttt-status--draw {
+  border-color: rgba(59, 130, 246, 0.35);
+  color: rgba(17, 24, 39, 0.9);
+}
+
+.ttt-boardCard {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.ttt-board {
+  width: var(--board-size);
+  height: var(--board-size);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--square-gap);
+}
+
+.ttt-square {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: linear-gradient(to bottom, #ffffff, rgba(255, 255, 255, 0.8));
+  border-radius: var(--radius-sm);
+  box-shadow: 0 8px 20px rgba(17, 24, 39, 0.06);
+  cursor: pointer;
+
+  display: grid;
+  place-items: center;
+
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    border-color 120ms ease,
+    background 120ms ease;
+}
+
+.ttt-square:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 4px var(--ring),
+    0 8px 20px rgba(17, 24, 39, 0.08);
+  border-color: rgba(59, 130, 246, 0.45);
+}
+
+.ttt-square:hover:not(.ttt-square--disabled) {
+  transform: translateY(-1px);
+  border-color: rgba(59, 130, 246, 0.35);
+  box-shadow: 0 10px 24px rgba(17, 24, 39, 0.09);
+}
+
+.ttt-square:active:not(.ttt-square--disabled) {
+  transform: translateY(0px) scale(0.99);
+}
+
+.ttt-square--disabled {
+  cursor: not-allowed;
+  opacity: 0.95;
+}
+
+.ttt-mark {
+  font-weight: 750;
+  font-size: clamp(36px, 9vw, 64px);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.ttt-square--x .ttt-mark {
+  color: var(--primary);
+}
+
+.ttt-square--o .ttt-mark {
+  color: var(--secondary);
+}
+
+.ttt-square--winning {
+  border-color: rgba(245, 158, 11, 0.55);
+  box-shadow:
+    0 0 0 4px rgba(245, 158, 11, 0.18),
+    0 10px 26px rgba(17, 24, 39, 0.10);
+  background: linear-gradient(to bottom, rgba(245, 158, 11, 0.16), #ffffff);
+}
+
+.ttt-controls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+}
+
+.ttt-buttonsRow {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.ttt-button {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(17, 24, 39, 0.06);
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    border-color 120ms ease,
+    background 120ms ease;
+}
+
+.ttt-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(17, 24, 39, 0.09);
+}
+
+.ttt-button:active {
+  transform: translateY(0px);
+}
+
+.ttt-button:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 4px var(--ring),
+    0 10px 24px rgba(17, 24, 39, 0.10);
+  border-color: rgba(59, 130, 246, 0.45);
+}
+
+.ttt-button--primary {
+  border-color: rgba(59, 130, 246, 0.35);
+  background: rgba(59, 130, 246, 0.08);
+}
+
+.ttt-button--secondary {
+  border-color: rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.ttt-toggleRow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ttt-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  color: var(--muted);
+}
+
+.ttt-toggle input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ttt-toggleUi {
+  width: 44px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.9);
+  position: relative;
+  box-shadow: 0 8px 20px rgba(17, 24, 39, 0.06);
+  transition: background 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.ttt-toggleUi::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 3px;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: rgba(17, 24, 39, 0.18);
+  transition: left 120ms ease, background 120ms ease;
+}
+
+.ttt-toggle input:checked + .ttt-toggleUi {
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+.ttt-toggle input:checked + .ttt-toggleUi::after {
+  left: 21px;
+  background: rgba(59, 130, 246, 0.9);
+}
+
+.ttt-toggleText {
+  font-weight: 600;
+  color: rgba(17, 24, 39, 0.78);
+}
+
+.ttt-hint {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.ttt-footerText {
+  color: rgba(17, 24, 39, 0.55);
+}
+
+/* Small screens: tighten layout and spacing slightly */
+@media (max-width: 420px) {
+  :root {
+    --square-gap: 8px;
+    --board-size: min(86vw, 360px);
+  }
+
+  .ttt-boardCard {
+    padding: 14px;
+  }
+
+  .ttt-toggleRow {
+    justify-content: center;
+  }
+}
